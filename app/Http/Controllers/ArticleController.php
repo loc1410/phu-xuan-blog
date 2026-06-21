@@ -67,6 +67,6 @@ class ArticleController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+     //
     }
 }

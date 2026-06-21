@@ -1,7 +1,9 @@
 <?php
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController; // <-- THÊM DÒNG NÀY Ở TRÊN CÙNG
-
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\UserController;
 // Định nghĩa các route cơ bản và đặt tên
 Route::get('/', function () {
     return view('welcome');
@@ -28,4 +30,7 @@ Route::prefix('shop')->group(function () {
 
 // Đăng ký Resource Route cho Articles
 Route::resource('articles', ArticleController::class); // <-- THÊM DÒNG NÀY Ở DƯỚI CÙNG
+Route::resource('products', ProductController::class);
+Route::resource('categories', CategoryController::class);
+Route::resource('users', UserController::class);
 
