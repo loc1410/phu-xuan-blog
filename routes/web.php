@@ -1,12 +1,31 @@
 <?php
-
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\BlogController; // <-- Thêm dòng này
+use App\Http\Controllers\ArticleController; // <-- THÊM DÒNG NÀY Ở TRÊN CÙNG
 
-// Thay thế route trang chủ cũ bằng dòng này
-Route::get('/', [BlogController::class, 'index']);
+// Định nghĩa các route cơ bản và đặt tên
+Route::get('/', function () {
+    return view('welcome');
+})->name('home');
 
-// Giữ nguyên trang giới thiệu đã làm ở Lab 2
 Route::get('/about', function () {
-    return '<h1>Về chúng tôi</h1><p>Đại học Phú Xuân</p>';
+    return 'Trang giới thiệu';
+})->name('about');
+
+Route::get('/contact', function () {
+    return 'Trang liên hệ';
+})->name('contact');
+
+// Tạo nhóm Route cho phần Shop với prefix 'shop'
+Route::prefix('shop')->group(function () {
+    Route::get('/products', function () {
+        return 'Danh sách sản phẩm';
+    })->name('shop.products');
+
+    Route::get('/cart', function () {
+        return 'Giỏ hàng của bạn';
+    })->name('shop.cart');      
 });
+
+// Đăng ký Resource Route cho Articles
+Route::resource('articles', ArticleController::class); // <-- THÊM DÒNG NÀY Ở DƯỚI CÙNG
+
