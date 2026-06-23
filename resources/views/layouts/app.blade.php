@@ -12,12 +12,26 @@
     @include('partials.navbar')
 
     <main class="container py-4">
+        @include('partials.flash-messages')
+
         @yield('content')
     </main>
 
     @include('partials.footer')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.alert-dismissible').forEach(function (alert) {
+                setTimeout(function () {
+                    var bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+                    if (bsAlert) bsAlert.close();
+                }, 5000); // 5000 mili-giây = 5 giây
+            });
+        });
+    </script>
+
     @stack('scripts')
 </body>
 </html>

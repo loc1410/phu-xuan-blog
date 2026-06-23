@@ -17,8 +17,15 @@
                         <p class="card-text text-danger fw-bold">Giá: {{ $car->price }}</p>
                         <x-badge :status="$car->status" />
                     </div>
-                    <div class="card-footer bg-white border-top-0">
+                    <div class="card-footer bg-white border-top-0 d-flex gap-2">
                         <a href="{{ route('products.show', $car->id) }}" class="btn btn-outline-dark w-100">Xem chi tiết</a>
+                        
+                        <!-- Form Xóa -->
+                        <form method="POST" action="{{ route('products.destroy', $car->id) }}" onsubmit="return confirm('Bạn có chắc muốn xóa mẫu xe {{ $car->title }} này không?')" class="w-100">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-outline-danger w-100">Xóa</button>
+                        </form>
                     </div>
                 </div>
             </div>
